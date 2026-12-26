@@ -56,4 +56,21 @@ class SqlInsightControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isArray());
     }
+
+    @Test
+    void testMetricsAndLabelSerialization() throws Exception {
+        QueryCollector collector = new QueryCollector(10);
+        io.sqlinsight.core.model.QueryInfo info = new io.sqlinsight.core.model.QueryInfo();
+        info.setSql("SELECT 1");
+        info.setLabel("HealthCheck");
+        info.setExecutionTime(12);
+        collector.addQuery(info);
+
+        io.sqlinsight.dashboard.dto.QueryInfoDto dto = new io.sqlinsight.dashboard.dto.QueryInfoDto(info);
+        org.junit.jupiter.api.Assertions.assertEquals("HealthCheck", dto.getLabel());
+
+        mockMvc.perform(get("/sql-insight/api/metrics"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalQueries").exists());
+    }
 }

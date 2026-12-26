@@ -20,6 +20,12 @@ public class QueryContext {
         state.setActiveMethodName(null);
     }
 
+    public static void restoreMethod(String sourceClass, String sourceMethod) {
+        QueryContextState state = CONTEXT.get();
+        state.setActiveMethodClass(sourceClass);
+        state.setActiveMethodName(sourceMethod);
+    }
+
     public static String getCurrentLabel() {
         return CONTEXT.get().getCurrentLabel();
     }

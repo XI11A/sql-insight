@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>io.sqlinsight</groupId>
+        <groupId>io.github.xi11a</groupId>
         <artifactId>sql-insight-parent</artifactId>
-        <version>1.0.0-SNAPSHOT</version>
+        <version>1.0.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -15,6 +15,7 @@
     <packaging>jar</packaging>
 
     <name>SQL Insight Core</name>
+    <description>Core SQL interception, masking, N+1 detection, and metrics engine for SQL Insight</description>
 
     <dependencies>
         <dependency>

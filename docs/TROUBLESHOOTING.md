@@ -18,9 +18,9 @@ Common issues and their solutions for SQL Insight.
 
 **Solution**:
 - Ensure `sql-insight.enabled` is `true`.
-- Verify you are using Hibernate 6+.
-- Check if `hibernate.session_factory.statement_inspector` is being overridden by another custom configuration in your app.
-- Check the health endpoint: `GET /sql-insight/health`.
+- Verify `sql-insight.interception-mode` is `datasource` (default) or `hibernate`.
+- If using `hibernate` mode, check if `hibernate.session_factory.statement_inspector` is overridden by another custom configuration in your app.
+- Check the health endpoint: `GET /sql-insight/api/health`.
 
 ## 3. High Performance Overhead
 

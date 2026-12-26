@@ -20,9 +20,9 @@
 
 ```xml
 <dependency>
-    <groupId>io.sqlinsight</groupId>
+    <groupId>io.github.xi11a</groupId>
     <artifactId>sql-insight-spring-boot-starter</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 
