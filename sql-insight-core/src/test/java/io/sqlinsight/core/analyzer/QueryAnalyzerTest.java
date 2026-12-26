@@ -72,4 +72,23 @@ class QueryAnalyzerTest {
         assertEquals(1, analyzer.getNPlusOnePatterns().size());
         assertEquals("OrderService.getOrders", analyzer.getNPlusOnePatterns().get(0).getSourceMethod());
     }
+
+    @Test
+    void testMaxPatternsBoundAndValidation() {
+        analyzer.setMaxPatterns(2);
+        analyzer.setNPlusOneThreshold(1);
+
+        for (int i = 0; i < 5; i++) {
+            QueryInfo info = new QueryInfo();
+            info.setSql("SELECT * FROM table_" + i);
+            info.setSourceClass("TestService");
+            info.setSourceMethod("run");
+            analyzer.analyze(info);
+            analyzer.analyze(info);
+        }
+
+        assertTrue(analyzer.getNPlusOnePatterns().size() <= 2);
+        assertThrows(IllegalArgumentException.class, () -> analyzer.setSlowQueryThreshold(-1));
+        assertThrows(IllegalArgumentException.class, () -> analyzer.setMaxPatterns(0));
+    }
 }

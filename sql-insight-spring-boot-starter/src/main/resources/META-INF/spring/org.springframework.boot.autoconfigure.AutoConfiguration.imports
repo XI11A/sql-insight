@@ -1,1 +1,3 @@
 io.sqlinsight.starter.SqlInsightAutoConfiguration
+io.sqlinsight.starter.SqlInsightHibernateAutoConfiguration
+io.sqlinsight.starter.SqlInsightWebAutoConfiguration

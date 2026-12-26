@@ -38,4 +38,22 @@ class MetricsEngineTest {
         assertEquals(1, metrics.getSlowQueries());
         assertEquals(1, metrics.getNPlusOneWarnings());
     }
+
+    @Test
+    void testAverageRemainsAccurateAfterEviction() {
+        QueryCollector collector = new QueryCollector(2);
+        MetricsEngine engine = new MetricsEngine(collector, new QueryAnalyzer());
+
+        for (int i = 0; i < 4; i++) {
+            QueryInfo q = new QueryInfo();
+            q.setSql("SELECT " + i);
+            q.setExecutionTime(100);
+            collector.addQuery(q);
+        }
+
+        QueryMetrics metrics = engine.generateMetrics();
+        assertEquals(4, metrics.getTotalQueries());
+        assertEquals(100.0, metrics.getAvgExecutionTime());
+        assertEquals(2, collector.size());
+    }
 }

@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>io.sqlinsight</groupId>
+        <groupId>io.github.xi11a</groupId>
         <artifactId>sql-insight-parent</artifactId>
-        <version>1.0.0-SNAPSHOT</version>
+        <version>1.0.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -15,6 +15,7 @@
     <packaging>jar</packaging>
 
     <name>SQL Insight Spring Boot Starter</name>
+    <description>Spring Boot auto-configuration starter for SQL Insight</description>
 
     <dependencies>
         <dependency>
@@ -30,17 +31,46 @@
             <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
         <dependency>
-            <groupId>io.sqlinsight</groupId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>io.github.xi11a</groupId>
             <artifactId>sql-insight-core</artifactId>
         </dependency>
         <dependency>
-            <groupId>io.sqlinsight</groupId>
+            <groupId>io.github.xi11a</groupId>
             <artifactId>sql-insight-annotations</artifactId>
         </dependency>
         <dependency>
-            <groupId>io.sqlinsight</groupId>
+            <groupId>io.github.xi11a</groupId>
             <artifactId>sql-insight-dashboard</artifactId>
-            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 </project>

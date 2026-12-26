@@ -1,6 +1,7 @@
 package io.sqlinsight.starter.aspect;
 
 import io.sqlinsight.annotations.QueryLabel;
+import io.sqlinsight.annotations.QueryTrace;
 import io.sqlinsight.annotations.SlowQueryAlert;
 import io.sqlinsight.core.context.QueryContext;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -10,22 +11,24 @@ import org.aspectj.lang.annotation.Aspect;
 @Aspect
 public class SqlInsightAspect {
 
-    @Around("@annotation(io.sqlinsight.annotations.QueryTrace)")
-    public Object trackQuery(ProceedingJoinPoint joinPoint) throws Throwable {
-        return wrapWithContext(joinPoint);
-    }
+    @Around("@annotation(queryTrace)")
+    public Object trackQuery(ProceedingJoinPoint joinPoint, QueryTrace queryTrace) throws Throwable {
+        String prevClass = QueryContext.getActiveMethodClass();
+        String prevMethod = QueryContext.getActiveMethodName();
+        String prevLabel = QueryContext.getCurrentLabel();
 
-    @Around("execution(* org.springframework.data.repository.Repository+.*(..))")
-    public Object trackRepositoryCall(ProceedingJoinPoint joinPoint) throws Throwable {
-        return wrapWithContext(joinPoint);
-    }
-
-    private Object wrapWithContext(ProceedingJoinPoint joinPoint) throws Throwable {
         QueryContext.startMethod(joinPoint.getSignature().getDeclaringTypeName(), joinPoint.getSignature().getName());
+        boolean hasTraceLabel = queryTrace.value() != null && !queryTrace.value().isBlank();
+        if (hasTraceLabel) {
+            QueryContext.setLabel(queryTrace.value());
+        }
         try {
             return joinPoint.proceed();
         } finally {
-            QueryContext.endMethod();
+            if (hasTraceLabel) {
+                QueryContext.setLabel(prevLabel);
+            }
+            QueryContext.restoreMethod(prevClass, prevMethod);
         }
     }
 
