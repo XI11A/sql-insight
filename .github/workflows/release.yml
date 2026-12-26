@@ -45,10 +45,10 @@ jobs:
 
       - name: Import GPG Key
         env:
-          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PRIVATE_KEY: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
         run: |
           if [ -z "$GPG_PRIVATE_KEY" ]; then
-            echo "Missing GPG_PRIVATE_KEY secret." >&2
+            echo "Missing MAVEN_GPG_PRIVATE_KEY secret." >&2
             exit 1
           fi
           if printf '%s' "$GPG_PRIVATE_KEY" | grep -q "BEGIN PGP"; then
@@ -61,8 +61,8 @@ jobs:
         run: mvn -B clean deploy -Pcentral
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
-          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
-          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
 
       - name: Create GitHub Release
         id: create_release
